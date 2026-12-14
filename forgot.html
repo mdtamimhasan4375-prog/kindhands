@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reset password — KindHands Foundation</title><meta name="description" content="No problem. Enter your account email and we will send a secure reset link. It expires in 30 minutes."><link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤲</text></svg>"></head><body>
+<header class="site"><div class="topbar"><div class="wrap"><span>❄️ Winter appeal: 4,000 families need warmth before the coldest weeks</span><a href="donate.html?cause=winter-warmth">Give warmth today →</a></div></div>
+<div class="wrap nav"><a class="logo" href="index.html"><span class="mark">🤲</span>Kind<span>Hands</span></a>
+<nav id="mainNav"><a href="index.html" class="">Home</a><a href="causes.html" class="">Causes</a><a href="impact.html" class="">Our Impact</a><a href="volunteer.html" class="">Volunteer</a><a href="about.html" class="">About</a></nav><div class="sp"></div>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle theme">🌙</button>
+<span id="authArea"></span><a class="btn small" href="donate.html">♥ Donate</a>
+<button class="iconbtn burger" id="burger" aria-label="Menu">☰</button></div></header>
+
+<section style="padding:52px 0 70px"><div class="wrap"><div class="authwrap">
+<div style="text-align:center;margin-bottom:28px"><span style="font-size:3rem">🤲</span><h1 style="font-size:2.2rem;margin:10px 0">Forgot your password?</h1><p class="sub" style="margin:0 auto">No problem. Enter your account email and we will send a secure reset link. It expires in 30 minutes.</p></div>
+<div class="panel"><form id="authForm" novalidate>
+<div class="field"><label for="aEmail">Account email</label><input id="aEmail" type="email" required placeholder="you@example.com"><span class="err">Please enter a valid email</span></div>
+<button class="btn teal" type="submit" style="width:100%;justify-content:center">Email me a reset link →</button></form>
+<div id="resetBox" style="display:none;margin-top:24px"><div class="panel" style="background:var(--soft);box-shadow:none;padding:20px">
+<p style="margin-bottom:14px">📧 Reset link sent. For your security it expires in 30 minutes. Choose a new password below once you have opened the link:</p>
+<form id="resetForm" novalidate>
+<div class="field"><label for="nPass">New password</label><input id="nPass" type="password" required data-min="8" placeholder="At least 8 characters"><span class="err">Use at least 8 characters</span></div>
+<div class="field"><label for="nPass2">Confirm new password</label><input id="nPass2" type="password" required data-match="nPass" placeholder="Type it again"><span class="err">Passwords do not match</span></div>
+<button class="btn" type="submit" style="width:100%;justify-content:center">Set new password</button></form></div></div>
+<p style="text-align:center;margin-top:20px;color:var(--muted)">Remembered it? <a href="login.html" style="color:var(--teal);font-weight:700">Log in</a></p></div>
+<p style="text-align:center;color:var(--muted);font-size:.88rem;margin-top:18px">🔒 Your password is stored only as a secure hash on this device and never sent anywhere.</p>
+</div></div></section>
+<footer class="site"><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="index.html"><span class="mark">🤲</span>Kind<span>Hands</span></a>
+<p style="margin-top:14px">A Bangladesh-grown foundation turning small, regular kindness into food, schooling, clean water, healthcare and warm homes — with every taka accounted for in public.</p>
+<form class="news"><input type="email" placeholder="Email for monthly good news" aria-label="Email"><button class="btn small" type="submit">Join</button></form></div>
+<div><h4>Give</h4><a href="donate.html">Donate once</a><a href="donate.html?freq=monthly">Give monthly</a><a href="causes.html">All causes</a><a href="causes.html?cat=Emergency%20Relief">Emergency relief</a><a href="volunteer.html">Volunteer</a></div>
+<div><h4>Foundation</h4><a href="about.html">About us</a><a href="impact.html">Impact & reports</a><a href="impact.html#stories">Stories</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a></div>
+<div><h4>Your account</h4><a href="dashboard.html">My dashboard</a><a href="login.html">Log in</a><a href="signup.html">Create account</a><a href="forgot.html">Reset password</a></div>
+</div><div class="fbottom"><span>© 2026 KindHands Foundation · Registered charity, Dhaka, Bangladesh</span><span>88% of every donation reaches programmes · Audited annually · Tax receipts issued</span></div></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script>
+var resetEmail="";
+document.getElementById("authForm").onsubmit=function(e){e.preventDefault();if(!KH.validate(this))return;
+resetEmail=document.getElementById("aEmail").value.trim().toLowerCase();
+var users=KH.store("users")||[];
+if(!users.some(function(x){return x.email===resetEmail})){KH.toast("No account with that email — check the spelling or create an account","error");return}
+document.getElementById("resetBox").style.display="block";KH.toast("Reset link sent to "+resetEmail+" 📧")};
+document.getElementById("resetForm").onsubmit=function(e){e.preventDefault();if(!KH.validate(this))return;
+var users=KH.store("users")||[];users.forEach(function(x){if(x.email===resetEmail)x.passHash=KH.hash(resetEmail+":"+document.getElementById("nPass").value)});
+KH.store("users",users);KH.toast("Password updated — log in with your new one 💛");
+setTimeout(function(){location.href="login.html"},900)};
+KH.refreshChrome();
+</script></body></html>

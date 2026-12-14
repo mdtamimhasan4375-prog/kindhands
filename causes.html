@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Choose your cause — KindHands Foundation</title><meta name="description" content="Browse twelve live KindHands appeals — emergency relief, education, clean water, food, health and environment."><link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤲</text></svg>"></head><body>
+<header class="site"><div class="topbar"><div class="wrap"><span>❄️ Winter appeal: 4,000 families need warmth before the coldest weeks</span><a href="donate.html?cause=winter-warmth">Give warmth today →</a></div></div>
+<div class="wrap nav"><a class="logo" href="index.html"><span class="mark">🤲</span>Kind<span>Hands</span></a>
+<nav id="mainNav"><a href="index.html" class="">Home</a><a href="causes.html" class="active">Causes</a><a href="impact.html" class="">Our Impact</a><a href="volunteer.html" class="">Volunteer</a><a href="about.html" class="">About</a></nav><div class="sp"></div>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle theme">🌙</button>
+<span id="authArea"></span><a class="btn small" href="donate.html">♥ Donate</a>
+<button class="iconbtn burger" id="burger" aria-label="Menu">☰</button></div></header>
+
+<div class="pagehead"><div class="wrap"><span class="eyebrow">🤲 Active appeals</span><h1>Choose your cause</h1>
+<p class="lead">Twelve live appeals across Bangladesh. Filter by what moves you, sort by urgency, and see exactly what each gift buys before you give.</p></div></div>
+<section style="padding-top:40px"><div class="wrap">
+<div class="toolbar"><input id="q" placeholder="🔍 Search causes, places…" aria-label="Search causes">
+<select id="locSel" aria-label="Location"></select>
+<select id="sortSel" aria-label="Sort"><option value="urgent">Sort: Most urgent</option><option value="ending">Sort: Ending soonest</option><option value="progress">Sort: Closest to goal</option><option value="donors">Sort: Most donors</option><option value="goal">Sort: Largest goal</option></select></div>
+<div class="chips" id="catChips"></div>
+<p id="resCount" style="color:var(--muted);margin-bottom:20px;font-weight:600"></p>
+<div class="grid3" id="causeGrid"></div>
+<div class="empty" id="noRes" style="display:none"><span class="big">🔍</span><h3>No causes match that search</h3><p>Try a different keyword or category — kindness is in there somewhere.</p><br><button class="btn ghost" id="clearBtn">Clear filters</button></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><div class="ctaband"><div><h2>Can't decide? Give where it's needed most.</h2><p>Our general fund moves within 48 hours to whichever appeal is most urgent — floods, cold waves, a kitchen running low.</p></div><a class="btn" href="donate.html" style="background:#fff;color:var(--teal2);box-shadow:none">Give to the general fund →</a></div></div></section>
+
+<footer class="site"><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="index.html"><span class="mark">🤲</span>Kind<span>Hands</span></a>
+<p style="margin-top:14px">A Bangladesh-grown foundation turning small, regular kindness into food, schooling, clean water, healthcare and warm homes — with every taka accounted for in public.</p>
+<form class="news"><input type="email" placeholder="Email for monthly good news" aria-label="Email"><button class="btn small" type="submit">Join</button></form></div>
+<div><h4>Give</h4><a href="donate.html">Donate once</a><a href="donate.html?freq=monthly">Give monthly</a><a href="causes.html">All causes</a><a href="causes.html?cat=Emergency%20Relief">Emergency relief</a><a href="volunteer.html">Volunteer</a></div>
+<div><h4>Foundation</h4><a href="about.html">About us</a><a href="impact.html">Impact & reports</a><a href="impact.html#stories">Stories</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a></div>
+<div><h4>Your account</h4><a href="dashboard.html">My dashboard</a><a href="login.html">Log in</a><a href="signup.html">Create account</a><a href="forgot.html">Reset password</a></div>
+</div><div class="fbottom"><span>© 2026 KindHands Foundation · Registered charity, Dhaka, Bangladesh</span><span>88% of every donation reaches programmes · Audited annually · Tax receipts issued</span></div></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script>
+var params=new URLSearchParams(location.search);
+var cat=params.get("cat")||"All";
+var cats=["All"].concat(Array.from(new Set(KH_CAUSES.map(function(c){return c.cat}))));
+document.getElementById("catChips").innerHTML=cats.map(function(c){return '<button class="chip'+(c===cat?" on":"")+'" data-cat="'+c+'">'+c+'</button>'}).join("");
+var locs=["All locations"].concat(Array.from(new Set(KH_CAUSES.map(function(c){return c.loc}))));
+document.getElementById("locSel").innerHTML=locs.map(function(l){return '<option>'+l+'</option>'}).join("");
+if(params.get("q"))document.getElementById("q").value=params.get("q");
+function render(){var q=document.getElementById("q").value.toLowerCase(),loc=document.getElementById("locSel").value,sort=document.getElementById("sortSel").value;
+var list=KH.allCauses().filter(function(c){return (cat==="All"||c.cat===cat)&&(loc==="All locations"||c.loc===loc)&&(!q||(c.title+" "+c.loc+" "+c.cat+" "+c.desc).toLowerCase().indexOf(q)>=0)});
+if(sort==="urgent")list.sort(function(a,b){return (b.urgent-a.urgent)||a.days-b.days});
+if(sort==="ending")list.sort(function(a,b){return a.days-b.days});
+if(sort==="progress")list.sort(function(a,b){return KH.pct(b)-KH.pct(a)});
+if(sort==="donors")list.sort(function(a,b){return b.donors-a.donors});
+if(sort==="goal")list.sort(function(a,b){return b.goal-a.goal});
+document.getElementById("causeGrid").innerHTML=list.map(KH.card).join("");
+document.getElementById("noRes").style.display=list.length?"none":"block";
+document.getElementById("resCount").textContent=list.length+" cause"+(list.length===1?"":"s")+(cat!=="All"?" in "+cat:"")+" · "+KH.money(list.reduce(function(a,c){return a+c.raised},0))+" raised so far";
+KH.refreshChrome();}
+document.querySelectorAll("#catChips .chip").forEach(function(b){b.onclick=function(){cat=b.dataset.cat;document.querySelectorAll("#catChips .chip").forEach(function(x){x.classList.toggle("on",x===b)});render()}});
+["q","locSel","sortSel"].forEach(function(id){document.getElementById(id).addEventListener("input",render)});
+document.getElementById("clearBtn").onclick=function(){document.getElementById("q").value="";document.getElementById("locSel").selectedIndex=0;cat="All";document.querySelectorAll("#catChips .chip").forEach(function(x){x.classList.toggle("on",x.dataset.cat==="All")});render()};
+render();
+</script></body></html>

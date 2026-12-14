@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volunteer — KindHands Foundation</title><meta name="description" content="Join 3,400 KindHands volunteers — kitchen, reading circles, elder visits, food rescue and more."><link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤲</text></svg>"></head><body>
+<header class="site"><div class="topbar"><div class="wrap"><span>❄️ Winter appeal: 4,000 families need warmth before the coldest weeks</span><a href="donate.html?cause=winter-warmth">Give warmth today →</a></div></div>
+<div class="wrap nav"><a class="logo" href="index.html"><span class="mark">🤲</span>Kind<span>Hands</span></a>
+<nav id="mainNav"><a href="index.html" class="">Home</a><a href="causes.html" class="">Causes</a><a href="impact.html" class="">Our Impact</a><a href="volunteer.html" class="active">Volunteer</a><a href="about.html" class="">About</a></nav><div class="sp"></div>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle theme">🌙</button>
+<span id="authArea"></span><a class="btn small" href="donate.html">♥ Donate</a>
+<button class="iconbtn burger" id="burger" aria-label="Menu">☰</button></div></header>
+
+<div class="pagehead"><div class="wrap"><span class="eyebrow">🙌 3,400 active volunteers</span><h1>Give your time</h1>
+<p class="lead">Two hours a week can serve 200 lunches, run a reading circle or keep an elder company. Pick a role, apply in two minutes, and our team will call you within three days.</p></div></div>
+<section style="padding-top:40px"><div class="wrap">
+<div class="toolbar"><input id="vq" placeholder="🔍 Search roles…" aria-label="Search roles">
+<select id="vArea" aria-label="Area"></select>
+<select id="vSort" aria-label="Sort"><option value="spots">Sort: Most spots open</option><option value="title">Sort: Title A–Z</option></select></div>
+<div class="grid3" id="roleGrid"></div>
+<div class="empty" id="vEmpty" style="display:none"><span class="big">🔍</span><h3>No roles match</h3><p>Try another area — new roles open every month.</p></div>
+<div class="split" style="margin-top:64px;align-items:start">
+<div><span class="eyebrow">Apply to volunteer</span><h2 style="font-size:2.1rem;margin:16px 0">Tell us where you'd love to help</h2>
+<p class="sub">We provide training, a volunteer buddy, travel allowance for field roles and a certificate after 40 hours. Students, retirees and office teams all welcome.</p>
+<img class="round" src="images/team.jpg" alt="KindHands volunteers with their delivery van" style="height:330px;margin-top:26px">
+<div class="grid3" style="grid-template-columns:repeat(3,1fr);margin-top:22px">
+<div class="minicard"><b>3,400+</b><span>active volunteers</span></div>
+<div class="minicard"><b>96%</b><span>stay past 6 months</span></div>
+<div class="minicard"><b>40 hrs</b><span>to your certificate</span></div></div></div>
+<form class="panel" id="volForm" novalidate>
+<div class="formgrid">
+<div class="field"><label for="vName">Full name</label><input id="vName" required placeholder="Your name"><span class="err">Please enter your name</span></div>
+<div class="field"><label for="vEmail">Email</label><input id="vEmail" type="email" required placeholder="you@example.com"><span class="err">Please enter a valid email</span></div>
+<div class="field"><label for="vPhone">Phone</label><input id="vPhone" required placeholder="01XXXXXXXXX"><span class="err">Please enter your phone</span></div>
+<div class="field"><label for="vAge">Age group</label><select id="vAge"><option>16–24</option><option selected>25–39</option><option>40–59</option><option>60+</option></select></div>
+</div>
+<div class="field"><label for="vRole">Role you're applying for</label><select id="vRole"></select></div>
+<div class="field"><label for="vAvail">Your availability</label><select id="vAvail"><option>Weekday mornings</option><option>Weekday evenings</option><option>Weekends</option><option>Flexible — call me</option></select></div>
+<div class="field"><label for="vWhy">Why this role? (a sentence or two)</label><textarea id="vWhy" rows="3" required placeholder="I love cooking and want to help in my own neighbourhood…"></textarea><span class="err">Tell us a little about yourself</span></div>
+<label class="check"><input type="checkbox" id="vAgree" required><span>I agree to the KindHands safeguarding code and volunteer handbook</span></label>
+<button class="btn teal" type="submit" style="width:100%;justify-content:center">Apply to volunteer →</button>
+<p style="text-align:center;color:var(--muted);font-size:.88rem;margin-top:11px">We reply within 3 working days. Your application appears in your dashboard.</p>
+</form></div>
+</div></section>
+
+<footer class="site"><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="index.html"><span class="mark">🤲</span>Kind<span>Hands</span></a>
+<p style="margin-top:14px">A Bangladesh-grown foundation turning small, regular kindness into food, schooling, clean water, healthcare and warm homes — with every taka accounted for in public.</p>
+<form class="news"><input type="email" placeholder="Email for monthly good news" aria-label="Email"><button class="btn small" type="submit">Join</button></form></div>
+<div><h4>Give</h4><a href="donate.html">Donate once</a><a href="donate.html?freq=monthly">Give monthly</a><a href="causes.html">All causes</a><a href="causes.html?cat=Emergency%20Relief">Emergency relief</a><a href="volunteer.html">Volunteer</a></div>
+<div><h4>Foundation</h4><a href="about.html">About us</a><a href="impact.html">Impact & reports</a><a href="impact.html#stories">Stories</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a></div>
+<div><h4>Your account</h4><a href="dashboard.html">My dashboard</a><a href="login.html">Log in</a><a href="signup.html">Create account</a><a href="forgot.html">Reset password</a></div>
+</div><div class="fbottom"><span>© 2026 KindHands Foundation · Registered charity, Dhaka, Bangladesh</span><span>88% of every donation reaches programmes · Audited annually · Tax receipts issued</span></div></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script>
+var areas=["All areas"].concat(Array.from(new Set(KH_ROLES.map(function(r){return r.area}))));
+document.getElementById("vArea").innerHTML=areas.map(function(a){return '<option>'+a+'</option>'}).join("");
+document.getElementById("vRole").innerHTML=KH_ROLES.map(function(r){return '<option value="'+r.id+'">'+r.title+' — '+r.loc+'</option>'}).join("");
+var preselect=new URLSearchParams(location.search).get("role");
+if(preselect)document.getElementById("vRole").value=preselect;
+function vRender(){var q=document.getElementById("vq").value.toLowerCase(),area=document.getElementById("vArea").value,sort=document.getElementById("vSort").value;
+var list=KH_ROLES.filter(function(r){return (area==="All areas"||r.area===area)&&(!q||(r.title+" "+r.loc+" "+r.desc).toLowerCase().indexOf(q)>=0)});
+list.sort(sort==="title"?function(a,b){return a.title<b.title?-1:1}:function(a,b){return b.spots-a.spots});
+document.getElementById("roleGrid").innerHTML=list.map(function(r){return '<article class="card"><div class="body"><span class="pill">'+r.area+'</span><h3 style="margin-top:12px">'+r.title+'</h3><div class="meta"><span>📍 '+r.loc+'</span><span>🕐 '+r.time+'</span><span>👥 '+r.spots+' spots open</span></div><p style="color:var(--muted);margin-top:10px">'+r.desc+'</p><div class="cardfoot"><span class="pill amber">'+r.spots+' places</span><button class="btn small" data-apply="'+r.id+'">Apply</button></div></div></article>'}).join("");
+document.getElementById("vEmpty").style.display=list.length?"none":"block";
+document.querySelectorAll("[data-apply]").forEach(function(b){b.onclick=function(){document.getElementById("vRole").value=b.dataset.apply;document.getElementById("volForm").scrollIntoView({behavior:"smooth"});KH.toast("Role selected — complete the short form below 🙌")}});
+}
+["vq","vArea","vSort"].forEach(function(id){document.getElementById(id).addEventListener("input",vRender)});
+var u=KH.user();if(u){document.getElementById("vName").value=u.name;document.getElementById("vEmail").value=u.email}
+document.getElementById("volForm").onsubmit=function(e){e.preventDefault();if(!KH.validate(this))return;
+if(!document.getElementById("vAgree").checked){KH.toast("Please agree to the safeguarding code","error");return}
+if(!/^01\d{9}$/.test(document.getElementById("vPhone").value.trim())){KH.toast("Enter an 11-digit phone number starting 01","error");return}
+var role=KH_ROLES.filter(function(r){return r.id===document.getElementById("vRole").value})[0];
+var apps=KH.store("volApps")||[];
+apps.unshift({id:"VOL-"+Date.now().toString(36).toUpperCase().slice(-6),roleId:role.id,roleTitle:role.title,loc:role.loc,name:document.getElementById("vName").value.trim(),email:document.getElementById("vEmail").value.trim(),avail:document.getElementById("vAvail").value,status:"Under review",date:new Date().toISOString()});
+KH.store("volApps",apps);this.reset();
+KH.toast("Application received! We'll call you within 3 working days 🙌");
+setTimeout(function(){location.href="dashboard.html"},1400)};
+vRender();KH.refreshChrome();
+</script></body></html>
